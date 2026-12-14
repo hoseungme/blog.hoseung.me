@@ -1,6 +1,6 @@
 "use client";
 
-import { getPosts } from "@/actions/post";
+import { getPosts } from "@/actions/posts";
 import { PostSummary } from "@/models/post";
 import { formatKST } from "@/utils/date";
 import Link from "next/link";

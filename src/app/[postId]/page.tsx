@@ -1,4 +1,4 @@
-import { getPost } from "@/actions/post";
+import { getPost } from "@/actions/posts";
 import { Page } from "./content/Page";
 import { Metadata } from "next";
 import { permanentRedirect } from "next/navigation";

@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import { Page } from "./content/Page";
-import { getPosts } from "@/actions/post";
+import { getPosts } from "@/actions/posts";
 
 export default async function Home() {
   return <Page initialPosts={await getPosts({ limit: 10, offset: 0 })} />;
