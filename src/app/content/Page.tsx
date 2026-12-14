@@ -31,7 +31,7 @@ export function Page({ initialPosts }: { initialPosts: PostSummary[] }) {
             <div className="bg-gray-200 animate-pulse rounded-lg" style={{ maxWidth: 87, width: "100%", height: 24 }} />
           </li>
         ))}
-      {postsQuery.hasNext && (
+      {!postsQuery.isFetching && postsQuery.hasNext && (
         <ImpressionArea onImpressed={postsQuery.fetchMore}>
           <div style={{ height: 1 }} />
         </ImpressionArea>
