@@ -2,6 +2,7 @@ import { getPost } from "@/actions/posts";
 import { Page } from "./content/Page";
 import { Metadata } from "next";
 import { permanentRedirect } from "next/navigation";
+import { getUserTimezone } from "@/actions/timezone";
 
 interface Props {
   params: Promise<{ postId: string }>;
@@ -9,7 +10,8 @@ interface Props {
 
 export default async function Post({ params }: Props) {
   try {
-    return <Page post={await getPost((await params).postId)} />;
+    const [post, timezone] = await Promise.all([getPost((await params).postId), getUserTimezone()]);
+    return <Page post={post} userTimezone={timezone} />;
   } catch (error) {
     console.log(error);
     permanentRedirect("/");

@@ -2,12 +2,12 @@
 
 import { getPosts } from "@/actions/posts";
 import { PostSummary } from "@/models/post";
-import { formatKST } from "@/utils/date";
+import { formatWithTZ } from "@/utils/date";
 import Link from "next/link";
 import { useState } from "react";
 import { ImpressionArea } from "./ImpressionArea";
 
-export function Page({ initialPosts }: { initialPosts: PostSummary[] }) {
+export function Page({ initialPosts, userTimezone }: { initialPosts: PostSummary[]; userTimezone: string }) {
   const postsQuery = usePostsQuery(initialPosts);
 
   return (
@@ -17,7 +17,7 @@ export function Page({ initialPosts }: { initialPosts: PostSummary[] }) {
           <Link href={`/${post.id}`}>
             <h2 className="text-xl mb-1 font-medium">{post.title}</h2>
             <p className="text-gray-500 text-sm mb-1 font-medium">{post.description}</p>
-            <p className="text-gray-500 text-xs font-mono">{formatKST(post.publishedAt, "PP")}</p>
+            <p className="text-gray-500 text-xs font-mono">{formatWithTZ(post.publishedAt, userTimezone, "PP")}</p>
           </Link>
         </li>
       ))}

@@ -1,9 +1,11 @@
 import { Metadata } from "next";
 import { Page } from "./content/Page";
 import { getPosts } from "@/actions/posts";
+import { getUserTimezone } from "@/actions/timezone";
 
 export default async function Home() {
-  return <Page initialPosts={await getPosts({ limit: 10, offset: 0 })} />;
+  const [posts, userTimezone] = await Promise.all([getPosts({ limit: 10, offset: 0 }), getUserTimezone()]);
+  return <Page initialPosts={posts} userTimezone={userTimezone} />;
 }
 
 const title = "hoseung.me";

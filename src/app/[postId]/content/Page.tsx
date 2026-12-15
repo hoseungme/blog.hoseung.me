@@ -3,14 +3,14 @@ import "highlight.js/styles/github.css";
 import "./style.scss";
 
 import { Post } from "@/models/post";
-import { formatKST } from "@/utils/date";
+import { formatWithTZ } from "@/utils/date";
 import { differenceInYears } from "date-fns";
 import hljs from "highlight.js";
 import Markdown from "react-markdown";
 import rehypeRaw from "rehype-raw";
 import { Utterances } from "./Utterances";
 
-export function Page({ post }: { post: Post }) {
+export function Page({ post, userTimezone }: { post: Post; userTimezone: string }) {
   const years = differenceInYears(Date.now(), post.publishedAt);
 
   return (
@@ -19,7 +19,7 @@ export function Page({ post }: { post: Post }) {
         <h1 className="text-3xl font-bold mb-3" itemProp="headline">
           {post.title}
         </h1>
-        <p className="text-gray-500 font-mono">{formatKST(post.publishedAt, "PP")}</p>
+        <p className="text-gray-500 font-mono">{formatWithTZ(post.publishedAt, userTimezone, "PP")}</p>
       </header>
       <main className="my-8">
         <Markdown
@@ -39,7 +39,10 @@ export function Page({ post }: { post: Post }) {
             },
           }}
         >
-          {years >= 1 ? `> 이 글을 쓴지 ${years}년이나 지났습니다. 누구에게나 흑역사는 있죠. 저도 이때의 제가 밉습니다. 😭\n\n` + post.content : post.content}
+          {years >= 1
+            ? `> 이 글을 쓴지 ${years}년이나 지났습니다. 누구에게나 흑역사는 있죠. 저도 이때의 제가 밉습니다. 😭\n\n` +
+              post.content
+            : post.content}
         </Markdown>
       </main>
       <Utterances />
